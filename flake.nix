@@ -20,34 +20,25 @@
     hytale-launcher = {
       url = "github:JPyke3/hytale-launcher-nix";
     };
-    caelestia-shell.url = "github:caelestia-dots/shell";
     spicetify-nix.url = "github:Gerg-L/spicetify-nix";
   };
 
-  outputs = inputs@{ self, nixpkgs, hytale-launcher, caelestia-shell, home-manager, nix-cachyos-kernel, ... }: {
-    # NixOS system configuration
+  outputs = inputs@{ self, nixpkgs, hytale-launcher, home-manager, nix-cachyos-kernel, ... }: {
     nixosConfigurations.SPQR = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       modules = [
-        # Your existing NixOS configuration
         ./configuration.nix
-        
-        # CachyOS kernel configuration
-	{
-        	nixpkgs.overlays = [
-			nix-cachyos-kernel.overlays.pinned
-		];
-	}
-
-	# System Packages
-	{
+			{
+        		nixpkgs.overlays = [
+					nix-cachyos-kernel.overlays.pinned
+				];
+			}
+		{
         	environment.systemPackages = [
-			hytale-launcher.packages.x86_64-linux.default
-			caelestia-shell.packages.x86_64-linux.with-cli
-		];
+				hytale-launcher.packages.x86_64-linux.default
+			];
         }
         
-        # Integrate Home Manager as a NixOS module
         home-manager.nixosModules.home-manager
         {
           home-manager.useGlobalPkgs = true;
