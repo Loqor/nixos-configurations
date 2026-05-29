@@ -27,6 +27,9 @@
   # Enable gnome keyring on startup
   security.pam.services.sddm.enableGnomeKeyring = true;
 
+  # set resolve
+  services.resolved.enable = true;
+
   # Set your time zone.
   time.timeZone = "America/Chicago";
 

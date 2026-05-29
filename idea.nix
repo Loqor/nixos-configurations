@@ -6,11 +6,9 @@ let
         libGL
         glfw3-minecraft
         openal
+        alsa-lib
         flite
         (lib.getLib stdenv.cc.cc)
-
-        jetbrains.jdk-no-jcef-21
-        zulu17
     ];
 in
 pkgs.symlinkJoin {
