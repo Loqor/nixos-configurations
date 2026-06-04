@@ -66,9 +66,11 @@
 
   hardware.bluetooth.enable = true;
   services.blueman.enable = true;
-  
-  nixpkgs.config.allowUnfree = true;
-  nixpkgs.config.allowInsecure = true;  
+
+  nixpkgs.config = {
+  	allowUnfree = true;
+  	allowInsecure = true;
+  };
   
   services.pipewire = {
     enable = true;
