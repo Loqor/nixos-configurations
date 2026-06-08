@@ -212,6 +212,7 @@
     eclipses.eclipse-java
     claude-code
     wl-clipboard
+    wl-clip-persist
     orca-slicer
     yubikey-manager
     yubikey-personalization
