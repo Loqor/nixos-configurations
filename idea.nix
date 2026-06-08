@@ -18,28 +18,6 @@ pkgs.symlinkJoin {
         vmopts = ''
           -Dnosplash=true
           -Dide.linux.hide.native.title=true
-          -Dsun.io.useCanonCaches=false
-          -XX:+OmitStackTraceInFastThrow
-          -XX:+TieredCompilation
-          -XX:+UseCompressedOops
-          -XX:+UseCompressedClassPointers
-          -XX:+UnlockExperimentalVMOptions
-          -XX:+UseCompactObjectHeaders
-          -XX:+UseFastAccessorMethods
-          -XX:ReservedCodeCacheSize=512m
-          -XX:MaxMetaspaceSize=768m
-          -XX:+AggressiveOpts
-          -XX:+UseStringDeduplication
-          -XX:NewRatio=2
-          -XX:NewSize=1024m
-          -XX:MaxNewSize=2048m
-          -XX:+DoEscapeAnalysis
-          -XX:+UseCompressedStrings
-          -XX:+OptimizeStringConcat
-          -XX:+DisableExplicitGC
-          -XX:+ExplicitGCInvokesConcurrent
-          -XX:+UseStringCache
-          -server
 
           --add-opens=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED
           --add-opens=java.base/jdk.internal.org.objectweb.asm.tree=ALL-UNNAMED
