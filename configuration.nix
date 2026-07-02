@@ -4,6 +4,7 @@
   imports =
     [
       ./hardware-configuration.nix
+      ./local-ai.nix
     ];
 
   boot.loader.systemd-boot.enable = true;
@@ -91,7 +92,7 @@
 
   programs.neovim = {
  	enable = true;
-	defaultEditor = true;
+	defaultEditor = false;
   };
 
   nix = {
@@ -187,6 +188,7 @@
 		temurin-bin-8
 		temurin-bin-17
 		temurin-bin-21
+		temurin-bin-25
 	];
      })
     eza

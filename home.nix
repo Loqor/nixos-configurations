@@ -1,8 +1,46 @@
-{ inputs, config, pkgs, ... }:
+{ inputs, lib, config, pkgs, ... }:
 
 let
 	spicePkgs = inputs.spicetify-nix.legacyPackages.${pkgs.stdenv.hostPlatform.system};
 in
+
+let
+  opencodeConfig = pkgs.writeText "opencode.json" ''
+    {
+      "$schema": "https://opencode.ai/config.json",
+      "provider": {
+        "ollama": {
+          "npm": "@ai-sdk/openai-compatible",
+          "options": {
+            "baseURL": "http://localhost:11434/v1"
+          },
+          "models": {
+            "qwen2.5:7b-16k":        { "name": "[LOCAL] - Qwen | General" },
+            "qwen3:8b-16k":          { "name": "[LOCAL] - Qwen+ | Reasoning" },
+            "deepseek-r1:8b-16k":    { "name": "[LOCAL] - DeepSeek | Analysis" },
+            "mistral-small:22b-16k": { "name": "[LOCAL] - Mistral | General (Heavy)" },
+            "gemma3:12b-16k":        { "name": "[LOCAL] - Gemma | General" },
+            "mistral-nemo:12b-16k":  { "name": "[LOCAL] - Nemo | General" },
+            "aya-expanse:8b-16k":    { "name": "[LOCAL] - Aya | Translation" },
+            "qwen2.5-coder:7b-16k":  { "name": "[LOCAL] - Qwen Coder | Code" }
+          }
+        }
+      },
+      "model": "ollama/qwen2.5:7b-16k",
+      "mcp": {
+        "searxng": {
+          "type": "local",
+          "command": ["npx", "-y", "mcp-searxng"],
+          "enabled": true,
+          "environment": {
+            "SEARXNG_URL": "http://localhost:8080"
+          }
+        }
+      }
+    }
+  '';
+in
+
 {
   home.username = "loqor";
   home.homeDirectory = "/home/loqor";
@@ -30,6 +68,12 @@ in
     gcr
     inputs.hytale-launcher.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
+
+  home.activation.opencodeConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      $DRY_RUN_CMD mkdir -p "$HOME/.config/opencode"
+      $DRY_RUN_CMD cp ${opencodeConfig} "$HOME/.config/opencode/opencode.json"
+      $DRY_RUN_CMD chmod 644 "$HOME/.config/opencode/opencode.json"
+    '';
 
   home.file = {
     # # Building this configuration will create a copy of 'dotfiles/screenrc' in
@@ -79,7 +123,7 @@ in
   #  /etc/profiles/per-user/loqor/etc/profile.d/hm-session-vars.sh
   #
   home.sessionVariables = {
-    # EDITOR = "emacs";
+    EDITOR = "micro";
   };
 
   programs.home-manager.enable = true;
@@ -114,7 +158,11 @@ in
 	functions = {
 		fish_prompt = ''
 		  set_color cyan
-		  echo (prompt_pwd)
+		  echo -n (pwd | string replace "$HOME" "~")
+
+	      set_color green
+	      echo (fish_git_prompt " (git: %s)")
+		  
 		  set_color blue
 		  echo -n '❱ '
 		  set_color normal
