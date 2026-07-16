@@ -43,28 +43,23 @@
 
   services.displayManager.sddm = {
     enable = true;
-    wayland.enable = true;
+    wayland = {
+      enable = true;
+    };
+
     package = pkgs.kdePackages.sddm;
     theme = "sddm-astronaut-theme";
-    
-    settings = {
-    	Output = {
-		"DP-2" = "position 0,0";
-	};
-    };
   
     extraPackages = [
       (pkgs.sddm-astronaut.override { 
          embeddedTheme = "cyberpunk";
-         themeConfig = {
-            AccentColor = "#7a64f5";
-         };
+         themeConfig = { AccentColor = "#7a64f5"; };
       })
       pkgs.kdePackages.qtmultimedia
       pkgs.kdePackages.qtsvg
     ];
   };
-
+  
   hardware.bluetooth.enable = true;
   services.blueman.enable = true;
 
@@ -240,6 +235,7 @@
     kdePackages.kmail
     kdePackages.qtmultimedia
     kdePackages.kolourpaint
+    kdePackages.isoimagewriter
     sddm-astronaut
   ];
 
