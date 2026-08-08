@@ -170,6 +170,7 @@
     git
     playerctl
     waybar
+    blender
     pavucontrol
     pulseaudio
     fastfetch
