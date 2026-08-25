@@ -57,6 +57,7 @@ in
     noto-fonts
     noto-fonts-cjk-sans
     noto-fonts-color-emoji
+    nerd-fonts._3270
     font-awesome
     liberation_ttf
     fira-code

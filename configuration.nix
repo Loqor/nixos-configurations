@@ -75,13 +75,20 @@
 
   users.users.loqor = {
     isNormalUser = true;
-    extraGroups = [ "wheel" "libvirtd" ];
+    extraGroups = [ "wheel" "libvirtd" "docker" ];
     packages = with pkgs; [
       tree
     ];
   };
 
+  programs.openwhispr = {
+  	enable = true;
+  	users = [ "loqor" ];
+  };
+
   services.flatpak.enable = true;
+
+  virtualisation.docker.enable = true;
 
   programs.gamemode.enable = true;
 
@@ -102,13 +109,11 @@
         "https://cache.nixos.org?priority=10"
         "https://nix-community.cachix.org"
         "https://attic.xuyh0120.win/lantian"
-        "https://cache.garnix.io"
       ];
       trusted-public-keys = [
         "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
         "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
         "lantian:EeAUQ+W+6r7EtwnmYjeVwx5kOGEBpjlBfPlzGlTNvHc="
-        "cache.garnix.io:CTFPyKSLcx5RMJKfLo5EEPUObbA78b0YQ2DTCJXqr9g="
       ];
 
       auto-optimise-store = true;
@@ -150,13 +155,16 @@
     slurp
     sameboy
     cmatrix
+    freerdp
     nwg-look
     hyprpicker
     grim
+    ffmpeg
     grimblast
     egl-wayland
     nautilus
     zed-editor
+    v4l-utils
     btop
     tty-clock
     vesktop
@@ -173,6 +181,7 @@
     blender
     pavucontrol
     pulseaudio
+    winboat
     fastfetch
     renderdoc
     yazi

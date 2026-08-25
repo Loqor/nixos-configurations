@@ -21,9 +21,14 @@
       url = "github:JPyke3/hytale-launcher-nix";
     };
     spicetify-nix.url = "github:Gerg-L/spicetify-nix";
+
+    openwhispr = {
+    	url = "github:OpenWhispr/openwhispr";
+    	inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = inputs@{ self, nixpkgs, hytale-launcher, home-manager, nix-cachyos-kernel, ... }: {
+  outputs = inputs@{ self, nixpkgs, hytale-launcher, home-manager, nix-cachyos-kernel, openwhispr, ... }: {
     nixosConfigurations.SPQR = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       modules = [
@@ -31,13 +36,17 @@
 			{
         		nixpkgs.overlays = [
 					nix-cachyos-kernel.overlays.pinned
+					openwhispr.overlays.default
 				];
 			}
 		{
         	environment.systemPackages = [
 				hytale-launcher.packages.x86_64-linux.default
+				openwhispr.packages.x86_64-linux.default
 			];
         }
+
+        openwhispr.nixosModules.default
         
         home-manager.nixosModules.home-manager
         {

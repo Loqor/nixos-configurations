@@ -246,6 +246,26 @@
         "type": "github"
       }
     },
+    "openwhispr": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1786141503,
+        "narHash": "sha256-biyNOk+x4EAos5J02VOmwa5Dq8FI1bnYyV24vwXRoQM=",
+        "owner": "OpenWhispr",
+        "repo": "openwhispr",
+        "rev": "1866ecf6641b9fa4851f19c7838cb18f3662def7",
+        "type": "github"
+      },
+      "original": {
+        "owner": "OpenWhispr",
+        "repo": "openwhispr",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "home-manager": "home-manager",
@@ -253,6 +273,7 @@
         "nix-cachyos-kernel": "nix-cachyos-kernel",
         "nixpkgs": "nixpkgs_3",
         "nixvim": "nixvim",
+        "openwhispr": "openwhispr",
         "spicetify-nix": "spicetify-nix",
         "zen-browser": "zen-browser"
       }
