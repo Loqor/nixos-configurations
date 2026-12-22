@@ -58,16 +58,29 @@ in
     noto-fonts-cjk-sans
     noto-fonts-color-emoji
     nerd-fonts._3270
+    krita
     font-awesome
+    sdl3
+    openjdk25
+    parsec-bin
     liberation_ttf
+    visualvm
     fira-code
     fira-code-symbols
     mplus-outline-fonts.githubRelease
-    steam
     blockbench
-    (callPackage ./idea.nix {})    
-    gcr
+    (callPackage ./idea.nix {})
+    (callPackage ./pkgs/discord-phoenix.nix {})
+    gcr_4
     inputs.hytale-launcher.packages.${pkgs.stdenv.hostPlatform.system}.default
+    (prismlauncher.override {
+    	additionalPrograms = with pkgs; [
+    		wayland
+    		libdecor
+    		libGL
+    		vulkan-loader
+    	];
+    })
   ];
 
   home.activation.opencodeConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
@@ -125,12 +138,13 @@ in
   #
   home.sessionVariables = {
     EDITOR = "micro";
+    __EGL_VENDOR_LIBRARY_FILENAMES = "/run/opengl-driver/share/glvnd/egl_vendor.d/10_nvidia.json";
   };
 
   programs.home-manager.enable = true;
 
   home.pointerCursor = {
-  	gtk.enable = true;
+  	enable = true;
 	name = "macOS";
 	package = pkgs.apple-cursor;
 	size = 24;

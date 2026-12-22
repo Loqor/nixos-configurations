@@ -26,9 +26,10 @@
     	url = "github:OpenWhispr/openwhispr";
     	inputs.nixpkgs.follows = "nixpkgs";
     };
+    blender-cuda.url = "github:adithyagenie/blender-cuda-nixos";
   };
 
-  outputs = inputs@{ self, nixpkgs, hytale-launcher, home-manager, nix-cachyos-kernel, openwhispr, ... }: {
+  outputs = inputs@{ self, nixpkgs, hytale-launcher, home-manager, nix-cachyos-kernel, openwhispr, blender-cuda, ... }: {
     nixosConfigurations.SPQR = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       modules = [

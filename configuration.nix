@@ -12,6 +12,8 @@
 
   boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest-lto-x86_64-v3;
 
+  boot.kernelParams = [ "pcie_aspm=off" ];
+
   boot.loader.systemd-boot.configurationLimit = 4;
 
   boot.supportedFilesystems = [ "ntfs" ];
@@ -39,6 +41,11 @@
   xdg.portal = {
     enable = true;
     xdgOpenUsePortal = true;
+
+    extraPortals = with pkgs; [
+    	xdg-desktop-portal-gnome
+    	xdg-desktop-portal-gtk
+    ];
   };
 
   services.displayManager.sddm = {
@@ -67,11 +74,18 @@
   	allowUnfree = true;
   	allowInsecure = true;
   };
-  
+
   services.pipewire = {
     enable = true;
     pulse.enable = true;
   };
+
+  programs.nix-ld.enable = true;
+  programs.nix-ld.libraries = with pkgs; [
+  	wayland
+  	libdecor
+  	libGL
+  ];
 
   users.users.loqor = {
     isNormalUser = true;
@@ -97,6 +111,21 @@
 	defaultEditor = false;
   };
 
+  programs.steam = {
+  	enable = true;
+  	remotePlay.openFirewall = true;
+  	localNetworkGameTransfers.openFirewall = true;
+  	package = pkgs.steam.override {
+  		extraLibraries = pkgs': [
+  			config.boot.kernelPackages.nvidia_x11
+  		];
+  	};
+  };
+
+  programs.gamescope = {
+  	enable = true;
+  };
+
   nix = {
     package = pkgs.lixPackageSets.stable.lix;
 
@@ -108,12 +137,23 @@
       substituters = [
         "https://cache.nixos.org?priority=10"
         "https://nix-community.cachix.org"
-        "https://attic.xuyh0120.win/lantian"
+        "https://cache.lantian.pub/lantian"
       ];
+      
       trusted-public-keys = [
         "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
         "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
-        "lantian:EeAUQ+W+6r7EtwnmYjeVwx5kOGEBpjlBfPlzGlTNvHc="
+        "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
+      ];
+
+      extra-substituters = [
+        "https://cache.nixos-cuda.org"
+        "https://cachix.org"
+      ];
+      
+      extra-trusted-public-keys = [
+        "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
+        "adithyagenie.cachix.org-1:h6BSMboeVfxyrULWuRQqAyweo4AJRATekb88xotfQwc="
       ];
 
       auto-optimise-store = true;
@@ -165,9 +205,13 @@
     nautilus
     zed-editor
     v4l-utils
+    jmc2obj
     btop
+    sbctl
     tty-clock
-    vesktop
+    ckan
+    inputs.blender-cuda.packages.${pkgs.stdenv.hostPlatform.system}.blender-with-cuda-unstable
+    equibop
     kitty
     wofi
     gtk3
@@ -178,7 +222,6 @@
     git
     playerctl
     waybar
-    blender
     pavucontrol
     pulseaudio
     winboat
@@ -188,14 +231,6 @@
     apple-cursor
     aseprite
     yt-dlp
-    (prismlauncher.override {
-    	jdks = [
-		temurin-bin-8
-		temurin-bin-17
-		temurin-bin-21
-		temurin-bin-25
-	];
-     })
     eza
     micro-with-wl-clipboard
     lazygit
@@ -257,14 +292,13 @@
 	4444
   ];
 
+  security.pki.caCertificateBlacklist = [
+    "Comodo AAA Services root"
+    #"emSign ECC Root CA - G3"
+  ];
+
   services.i2pd = {
 	enable = true;
-	address = "127.0.0.1";
-	proto = {
-		http.enable = true;
-		socksProxy.enable = true;
-		httpProxy.enable = true;
-	};
   };
 
   services.openssh = {
