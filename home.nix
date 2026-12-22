@@ -172,14 +172,14 @@ in
 	};
 	functions = {
 		fish_prompt = ''
-		  set_color cyan
+		  set_color white
 		  echo -n (pwd | string replace "$HOME" "~")
 
-	      set_color green
+	      set_color white
 	      echo (fish_git_prompt " (git: %s)")
 		  
-		  set_color blue
-		  echo -n '❱ '
+		  set_color white
+		  echo -n '> '
 		  set_color normal
 		'';
 	};

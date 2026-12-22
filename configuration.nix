@@ -95,11 +95,6 @@
     ];
   };
 
-  programs.openwhispr = {
-  	enable = true;
-  	users = [ "loqor" ];
-  };
-
   services.flatpak.enable = true;
 
   virtualisation.docker.enable = true;
@@ -148,7 +143,7 @@
 
       extra-substituters = [
         "https://cache.nixos-cuda.org"
-        "https://cachix.org"
+        "https://adithyagenie.cachix.org"
       ];
       
       extra-trusted-public-keys = [
