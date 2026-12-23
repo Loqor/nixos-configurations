@@ -49,23 +49,18 @@
   };
 
   services.displayManager.sddm = {
-    enable = true;
-    wayland = {
       enable = true;
-    };
-
-    package = pkgs.kdePackages.sddm;
-    theme = "sddm-astronaut-theme";
+      package = pkgs.kdePackages.sddm;
+      theme = "${pkgs.callPackage ./gruvbox-login-theme.nix { }}/share/sddm/themes/gruvbox-login-theme";
   
-    extraPackages = [
-      (pkgs.sddm-astronaut.override { 
-         embeddedTheme = "cyberpunk";
-         themeConfig = { AccentColor = "#7a64f5"; };
-      })
-      pkgs.kdePackages.qtmultimedia
-      pkgs.kdePackages.qtsvg
-    ];
-  };
+      wayland = {
+        enable = true;
+      };
+  
+      extraPackages = [
+        (pkgs.callPackage ./gruvbox-login-theme.nix { })
+      ];
+    };
   
   hardware.bluetooth.enable = true;
   services.blueman.enable = true;
@@ -201,7 +196,7 @@
     zed-editor
     v4l-utils
     jmc2obj
-    btop
+    btop-cuda
     sbctl
     tty-clock
     ckan
@@ -276,7 +271,6 @@
     kdePackages.qtmultimedia
     kdePackages.kolourpaint
     kdePackages.isoimagewriter
-    sddm-astronaut
   ];
 
   services.usbmuxd.enable = true;

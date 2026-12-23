@@ -7,16 +7,16 @@ let
   sunbird = pkgs.fetchurl {
     name = "sunbird";
     url = "https://assets.sunbird.tools/plugins/libphoenix-linux-x86_64.so";
-    hash = "sha256-+522ZpQjygPczH8j9DfSxpjMy0Q9ZmVwrRpW7wSUhlg=";
+    hash = "sha256-1jDMrnetupFr+vohsyFXzsV6aSYYzQ1JDnBsc3xcq5w=";
   };
 
   discord-unwrapped = pkgs.stdenv.mkDerivation (final: {
     pname = "discord-phoenix-unwrapped";
-    version = "2.0.101989";
+    version = "2.0.101652";
 
     src = pkgs.fetchurl {
       url = "https://stable.dl2.discordapp.net/distro/phoenix/stable/linux/x64/${final.version}/full.distro";
-      hash = "sha256-jbN3ewAq93Li1iQM5hy4NgpSqy872LoujK7tUeOGKm4=";
+      hash = "sha256-UXd5pUiBUTFOCiiwI3ZQm+iWwF7L/iNf0GJpO/kaZN0=";
     };
 
     nativeBuildInputs = [ pkgs.brotli ];

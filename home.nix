@@ -115,9 +115,15 @@ in
 		marketplace
 	];
 	
-	theme = spicePkgs.themes.catppuccin;
-	colorScheme = "mocha";
-
+	theme = {
+	      name = "Gruvify";
+	      src = pkgs.fetchFromGitHub {
+	        owner = "Skaytacium";
+	        repo = "Gruvify";
+	        rev = "main";
+	        hash = "sha256-neV9SMvh1gTxbWDgyX+6tqlPI+yvlNxdXbcAPVdXbds=";
+	   };
+	};
   };
 
   # Home Manager can also manage your environment variables through
@@ -172,13 +178,13 @@ in
 	};
 	functions = {
 		fish_prompt = ''
-		  set_color white
+		  set_color brwhite
 		  echo -n (pwd | string replace "$HOME" "~")
 
-	      set_color white
+	      set_color brwhite
 	      echo (fish_git_prompt " (git: %s)")
 		  
-		  set_color white
+		  set_color bryellow
 		  echo -n '> '
 		  set_color normal
 		'';
