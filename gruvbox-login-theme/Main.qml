@@ -1,13 +1,15 @@
 import QtQuick
 import QtQuick.Controls as Controls
 import QtQuick.Layouts
+import QtQuick.Window
 import SddmComponents 2.0
 
 Rectangle {
     id: root
     width: 1920
     height: 1080
-    color: config.stringValue("backgroundColor") || "#32302f"
+    color: isTargetScreen ? (config.stringValue("backgroundColor") || "#32302f")
+                          : (config.stringValue("otherScreenColor") || "#282828")
 
     property int sessionIndex: sessionModel.lastIndex
     property int userIndex: userModel.lastIndex
@@ -16,10 +18,18 @@ Rectangle {
     property string darkInk: config.stringValue("darkTextColor") || "#282828"
     property string pixelFont: config.stringValue("fontFamily") || "Monospace"
 
-    property bool isTargetScreen: {
-        var name = screenModel.data(screenModel.index(index, 0), Qt.DisplayRole) || ""
-        return name.indexOf("DP-2") !== -1
+    // SDDM loads one copy of this file per output. `Screen.name` is the output
+    // *this* copy is on (e.g. "DP-2"). If no output has that name, fall back to
+    // SDDM's primary screen so the login UI never disappears entirely.
+    property string targetScreen: config.stringValue("targetScreen") || "DP-2"
+    property bool targetExists: {
+        var screens = Qt.application.screens
+        for (var i = 0; i < screens.length; i++)
+            if (screens[i].name === targetScreen) return true
+        return false
     }
+    property bool isTargetScreen: targetExists ? Screen.name === targetScreen
+                                               : primaryScreen
 
     Image {
         id: bg
@@ -27,7 +37,7 @@ Rectangle {
         source: config.stringValue("background") || ""
         fillMode: Image.PreserveAspectCrop
         smooth: false // keeps pixel art crisp
-        visible: status === Image.Ready
+        visible: root.isTargetScreen && status === Image.Ready
     }
 
     // Only show clock and login controls on DP-2
@@ -274,14 +284,18 @@ Rectangle {
         function onLoginFailed() {
             root.errorMessage = "Incorrect password"
             passwordInput.text = ""
-            if (root.isTargetScreen) passwordInput.focus = true
+            if (root.isTargetScreen) passwordInput.forceActiveFocus()
         }
         function onLoginSucceeded() {
             root.errorMessage = ""
         }
     }
 
+    // SDDM assigns the view's screen after the QML loads, so isTargetScreen
+    // only becomes true later — grab focus then.
+    onIsTargetScreenChanged: if (isTargetScreen) passwordInput.forceActiveFocus()
+
     Component.onCompleted: {
-        if (root.isTargetScreen) passwordInput.focus = true
+        if (root.isTargetScreen) passwordInput.forceActiveFocus()
     }
 }

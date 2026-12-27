@@ -55,6 +55,9 @@
   
       wayland = {
         enable = true;
+        # Weston's kiosk shell (the default) stacks every greeter window on
+        # one output, leaving the others black. KWin gives each screen its own.
+        compositor = "kwin";
       };
   
       extraPackages = [
